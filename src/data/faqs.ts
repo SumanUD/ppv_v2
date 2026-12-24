@@ -8,6 +8,10 @@ export type Faq = [question: string, answer: string];
 export const pageFaqs: Record<string, Faq[]> = {
   "/": [
     [
+      "What is business growth consulting?",
+      "Business growth consulting is advisory work that helps a company decide where to grow and how to get there. At Platform Play Venture, it connects four things that usually run separately: brand and marketing strategy, marketing governance through a fractional CMO, technology and automation, and team capability. We start with clarity on where the business stands, set a direction, and then build the momentum to deliver it."
+    ],
+    [
       "How does an engagement with Platform Play Venture typically begin?",
       "The process usually begins with understanding the current position of the brand, the decisions being made today, and what the business is trying to achieve next. The first step focuses on identifying gaps in clarity and direction before defining the right strategic path forward."
     ],
@@ -69,7 +73,7 @@ export const pageFaqs: Record<string, Faq[]> = {
   "/services/strategy-consulting/": [
     [
       "What does a marketing strategy consultant do?",
-      "A marketing strategy consultant helps a business decide where to compete, who to target, how to position the brand and which channels and messages to prioritise. At PPV this starts with understanding the business context and consumer behaviour, then turns into a clear, practical roadmap that internal teams and agencies can execute."
+      "A marketing strategy consultant helps a business decide who it serves, how it should be positioned and which marketing priorities will drive growth, then turns those decisions into a plan the team can run. At PPV this starts with understanding the business context and consumer behaviour, then turns into a clear, practical roadmap that internal teams and agencies can execute."
     ],
     [
       "What is the difference between brand strategy and marketing strategy?",
@@ -88,34 +92,35 @@ export const pageFaqs: Record<string, Faq[]> = {
       "Agencies mainly execute campaigns. PPV works on the thinking behind them: business context, consumer understanding, brand positioning and an integrated growth structure. PPV can then guide your agencies through its marketing governance and fractional CMO model."
     ]
   ],
+  // Word for word from ignore/PPV_CMO_Landing_Page.html.
+  "/cmo-on-demand/": [
+    ["What is a fractional CMO?", "A senior marketing leader who provides strategic direction, governance and performance oversight through a defined consultative engagement."],
+    ["Can PPV work with our existing marketing team and agencies?", "Yes. The model aligns existing teams and partners around shared objectives and strengthens their capabilities."],
+    ["Does the engagement include campaign execution?", "The CMO provides strategic direction, coordination and review. Additional PPV execution resources can be scoped separately as projects or retainers."],
+    ["How long is the engagement?", "The preferred tenure is six months or longer, with 20 hours of consultative engagement per month."],
+    ["Can the engagement be delivered remotely?", "Yes. Sessions can be online or offline, as mutually agreed."],
+    ["How are commercials determined?", "Contact PPV to discuss your business requirements and engagement scope."]
+  ],
   "/services/marketing-governance/": [
-    [
-      "What is a fractional CMO?",
-      "A fractional CMO (fractional chief marketing officer) is a senior marketing leader who works with a business part-time or on a defined engagement. They own marketing strategy, planning, governance and team direction, giving the business CMO-level leadership without a full-time executive hire."
-    ],
     [
       "What does a fractional CMO do?",
       "A fractional CMO sets marketing direction, builds the plan, manages agencies and in-house teams, sets up marketing governance and reporting, aligns marketing technology, and keeps leadership informed on what is working. The role is accountable for business outcomes, not just marketing activity."
     ],
     [
-      "What is the difference between a fractional CMO and a full-time CMO?",
-      "Both provide senior marketing leadership. A full-time CMO is a permanent executive hire, while a fractional CMO works part-time or for a defined period. A fractional CMO can usually start sooner and suits growing businesses that need senior direction but not a full-time role."
+      "Is a part-time marketing leader enough for a growing company?",
+      "For most growing companies, yes. A full-time CMO is a permanent executive hire, while a part-time marketing leader works on a defined engagement, can usually start sooner and gives the business senior direction without the cost of a full-time role."
     ],
     [
       "How much does a fractional CMO cost?",
-      "The cost of a fractional CMO depends on the scope, the time commitment and the length of the engagement. PPV scopes each engagement after a discovery call and shares a clear proposal, so you only pay for the level of leadership your business actually needs."
+      "The cost depends on the scope, the time commitment and the length of the engagement. PPV scopes each engagement after a discovery call and shares a clear proposal, so you only pay for the level of leadership your business actually needs."
     ],
     [
-      "Can a fractional CMO work with our existing marketing agency?",
-      "Yes. Working with existing agencies is a core part of the role. PPV's fractional CMO briefs, aligns and reviews your agencies so that they work to one strategy and one set of measures, rather than replacing them."
+      "Can you work alongside our existing marketing agency?",
+      "Yes. Working with existing agencies is a core part of the role. We brief, align and review your agencies so that they work to one strategy and one set of measures, rather than replacing them."
     ],
     [
-      "When is the right time to hire a fractional CMO?",
-      "Common triggers are marketing activity that isn't driving growth, several agencies without a shared direction, a founder still making most marketing decisions, a new market or product launch, or a business that has outgrown a marketing manager but isn't ready for a full-time CMO."
-    ],
-    [
-      "Do you offer fractional CMO services across India?",
-      "Yes. Platform Play Venture is based in Kolkata and provides fractional CMO services to businesses across India, combining on-site workshops with remote, ongoing governance."
+      "Do you work with businesses outside Kolkata?",
+      "Yes. Platform Play Venture is based in Kolkata and provides senior marketing leadership to businesses across India, combining on-site workshops with remote, ongoing governance."
     ]
   ],
   "/services/technology/": [
@@ -141,6 +146,10 @@ export const pageFaqs: Record<string, Faq[]> = {
     ]
   ],
   "/services/business-automation/": [
+    [
+      "What is custom software development?",
+      "Custom software development is building software around one business's own processes, instead of adapting the business to an off-the-shelf tool. PPV designs, builds and integrates custom platforms, from dealer and HR systems to dashboards and workflow automation, so data and decisions sit in one place."
+    ],
     [
       "What is business process automation?",
       "Business process automation uses software to run repetitive, rule-based work such as approvals, data entry, follow-ups and reporting without manual effort. The aim is fewer errors, faster turnaround and better visibility. It is not about automating everything, only the steps that create friction."
@@ -169,7 +178,7 @@ export const pageFaqs: Record<string, Faq[]> = {
   "/services/training/": [
     [
       "What is a marketing leadership development program?",
-      "A marketing leadership development program builds the strategic skills marketing managers and heads need to lead: connecting marketing to business goals, planning and budgeting, managing agencies, reading performance data and leading teams. It focuses on decision-making rather than channel tactics."
+      "A marketing leadership development program is structured training that builds the strategic thinking, planning and decision-making skills a marketing team needs to lead its own work, instead of relying only on agencies or outside consultants. It covers the skills marketing managers and heads need to lead: connecting marketing to business goals, planning and budgeting, managing agencies, reading performance data and leading teams. It focuses on decision-making rather than channel tactics."
     ],
     [
       "Who should attend PPV's marketing training?",
@@ -235,11 +244,15 @@ export const pageFaqs: Record<string, Faq[]> = {
   "/product/hrms/": [
     [
       "What is HRMS software?",
-      "HRMS (human resource management system) software is a platform that manages HR processes in one place, including employee records, attendance, leave, payroll, recruitment, onboarding, performance and employee self-service. It replaces spreadsheets and disconnected tools with a single, secure source of HR data."
+      "HRMS (human resource management system) software is a single platform that manages employee records, attendance, leave, payroll and HR processes in one place. It covers recruitment, onboarding, performance and employee self-service too, and replaces spreadsheets and disconnected tools with a single, secure source of HR data."
     ],
     [
       "What modules does PPV HRMS include?",
       "PPV HRMS includes employee management, recruitment and hiring, attendance tracking, leave management, payroll processing, performance management, asset management, employee self-service, helpdesk and support, and reporting and analytics, organised into more than 15 functional modules."
+    ],
+    [
+      "Does PPV HRMS handle PF, ESI, Professional Tax and TDS?",
+      "Yes. PPV HRMS includes PF, ESI, Professional Tax and TDS in payroll processing for Indian businesses."
     ],
     [
       "Does PPV HRMS integrate with biometric attendance devices?",

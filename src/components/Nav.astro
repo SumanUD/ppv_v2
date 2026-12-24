@@ -6,7 +6,7 @@ const h = (anchor: string) => (isHome ? `#${anchor}` : `/#${anchor}`);
 <header class="nav" id="nav">
   <div class="nav-inner">
     <a class="wordmark" href="/" aria-label="Platform Play Venture home">
-      <img src="/newlogo.png" alt="Platform Play Venture maze" width="240" height="220" />
+      <img src="/logo.webp" alt="Platform Play Venture logo" width="55" height="46" />
       <span class="wordmark-name" aria-hidden="true">
         <span>PLATFORM</span><span class="play">PLAY</span><span>VENTURE</span>
       </span>
@@ -44,6 +44,7 @@ const h = (anchor: string) => (isHome ? `#${anchor}` : `/#${anchor}`);
           </a>
         </div>
       </div>
+      <a href="/cmo-on-demand/" class:list={["nav-link", pathname === "/cmo-on-demand" && "is-active"]}>CMO on Demand</a>
       <a href="/products/" class:list={["nav-link", (pathname === "/products" || pathname.startsWith("/product/")) && "is-active"]}>Products</a>
       <a href={h('principles')} class="nav-link">Belief System</a>
       <a href="/insights/" class:list={["nav-link", pathname.startsWith("/insights") && "is-active"]}>Insights</a>

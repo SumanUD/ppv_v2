@@ -1,0 +1,256 @@
+---
+/**
+ * CMO on Demand landing page. Copy is taken verbatim from
+ * ignore/PPV_CMO_Landing_Page.html ("The PPV Approach" and
+ * "Execution Ecosystem" sections intentionally omitted).
+ */
+import Base from '@/layouts/Base.astro';
+import PageAurora from '@/components/PageAurora.astro';
+import ScrollProgress from '@/components/ScrollProgress.astro';
+import Nav from '@/components/Nav.astro';
+import Footer from '@/components/Footer.astro';
+import PageFaq from '@/components/PageFaq.astro';
+import BulletSection from '@/components/BulletSection.astro';
+import Contact from '@/components/sections/Contact.astro';
+import { pageFaqs, faqPageSchema } from '@/data/faqs';
+
+const path = '/cmo-on-demand/';
+const faqs = pageFaqs[path];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `https://platformplayventure.com${path}#service`,
+  name: 'CMO on Demand',
+  alternateName: 'Fractional CMO Services',
+  serviceType: 'Fractional CMO',
+  description: "Strategic marketing leadership, governance and MarTech alignment through Platform Play Venture's CMO on Demand engagement.",
+  provider: { '@id': 'https://platformplayventure.com/#organization' },
+  areaServed: { '@type': 'Country', name: 'India' },
+  url: `https://platformplayventure.com${path}`,
+};
+
+const dilemma = [
+  { title: 'Growing Investments', text: 'Increasing budgets without sufficient visibility into outcomes.' },
+  { title: 'Multiple Channels', text: 'Evolving channels and competing marketing priorities.' },
+  { title: 'Multiple Partners', text: 'Internal teams and agencies working across different mandates.' },
+  { title: 'Fragmented Technology', text: 'Disconnected tools, adoption and tracking.' },
+  { title: 'Capability Gaps', text: 'A growing need for specialised marketing skills.' },
+  { title: 'Unclear Direction', text: 'Marketing activities and decisions without shared priorities.' },
+];
+
+const stakeholders = [
+  { title: 'Business Sponsors', text: 'Align priorities with business objectives.' },
+  { title: 'Internal Teams', text: 'Guide activities and strengthen capabilities.' },
+  { title: 'Agency Partners', text: 'Coordinate delivery and review performance.' },
+];
+
+const scope = [
+  { title: 'Marketing Strategy & Planning', items: ['Business-aligned goal setting', 'Budget planning and allocation', 'Dashboard review: spend versus objectives met', 'Marketing SOP definition'] },
+  { title: 'Brand Asset Management', items: ['Review existing brand assets', 'Periodic analysis of relevance and effectiveness', 'Expert recommendations aligned with goals'] },
+  { title: 'Marketing Channel Monitoring & Optimisation', items: ['Social, AI-led and search marketing', 'Account-Based Marketing (ABM)', 'Events and activations', 'Review and guidance through teams and agencies'] },
+  { title: 'MarTech Portfolio Management', items: ['Assess existing technology ecosystem', 'Design and optimise the MarTech portfolio', 'Enable tracking and marketing processes'] },
+  { title: 'Inside Sales & Capacity Building', items: ['Funnel management from enquiry to conversion', 'Client communication and engagement templates', 'Team guidance and training'] },
+];
+
+const readiness = [
+  'Marketing investments are growing without clear outcome visibility.',
+  'Multiple agencies or channels lack a shared strategy.',
+  'Internal teams need senior marketing direction.',
+  'Founders are managing too many marketing decisions.',
+  'The business is expanding, launching or repositioning.',
+  'Technology and marketing processes need better alignment.',
+];
+
+const engagement = [
+  { value: '20 hours', text: 'Monthly consultative engagement' },
+  { value: 'Weekly', text: 'Half-day sessions with sponsors and teams' },
+  { value: 'Hybrid', text: 'Online or offline, as mutually agreed' },
+  { value: '6+ months', text: 'Preferred tenure to derive and demonstrate value' },
+];
+
+const outcomes = [
+  'Greater strategic clarity',
+  'Disciplined marketing investments',
+  'Clearer ownership and accountability',
+  'A connected, measurable marketing ecosystem',
+  'Stronger marketing–sales alignment',
+  'Enhanced internal capabilities',
+];
+
+const arrow = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+---
+
+<Base
+  title="CMO on Demand | Fractional CMO Services in India | PPV"
+  description="Strategic marketing leadership, governance and MarTech alignment through Platform Play Venture's CMO on Demand engagement."
+  breadcrumbs={[{ name: 'CMO on Demand', path }]}
+  schema={[serviceSchema, faqPageSchema(path, faqs)]}
+>
+  <ScrollProgress />
+
+  <div class="site-shell is-ready">
+    <PageAurora />
+    <Nav />
+
+    <main class="service-page cmo-page">
+      <!-- Hero -->
+      <section class="service-hero">
+        <div class="service-hero-bg" aria-hidden="true">
+          <span class="service-hero-blob a"></span>
+          <span class="service-hero-blob b"></span>
+        </div>
+        <div class="container service-hero-inner">
+          <div class="service-hero-eyebrow reveal"><span class="pulse-dot"></span><span>Fractional CMO Services · Marketing Governance</span></div>
+          <h1 class="service-hero-title reveal">CMO on <span class="grad-text">Demand.</span></h1>
+          <p class="service-hero-sub reveal">Strategic marketing leadership.<br />Aligned with business growth.</p>
+          <p class="service-hero-lead reveal">Enable marketing-led transformation through a structured, consultative leadership engagement that connects strategy, technology, governance, people and execution.</p>
+          <div class="service-hero-actions reveal">
+            <a class="service-cta-btn" href="#contact" data-engagement="CMO on Demand">
+              <span>Book a Discovery Call</span>
+              <Fragment set:html={arrow} />
+            </a>
+            <a class="pv-inline-link cmo-hero-secondary" href="#scope"><span>Explore the Scope</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Business Dilemma -->
+      <section class="section pv-why-section">
+        <div class="container">
+          <div class="reveal pv-head">
+            <div class="section-kicker">The Business Dilemma</div>
+            <h2 class="section-title">More marketing. <span class="grad-text">More complexity.</span></h2>
+            <p class="section-lead">But is everything moving in the same direction?</p>
+          </div>
+          <div class="pv-why-grid pv-why-grid-3">
+            {dilemma.map((d, i) => (
+              <article class="pv-why-card reveal">
+                <div class="pv-why-num">{String(i + 1).padStart(2, '0')}</div>
+                <h3 class="pv-why-title">{d.title}</h3>
+                <p>{d.text}</p>
+              </article>
+            ))}
+          </div>
+          <p class="cmo-closing reveal">The need is for leadership that connects them all.</p>
+        </div>
+      </section>
+
+      <!-- The Proposition -->
+      <section class="section system-section">
+        <div class="container system-inner system-inner-split cmo-proposition">
+          <div class="reveal system-copy">
+            <div class="section-kicker">The Proposition</div>
+            <h2 class="section-title">Marketing leadership. <span class="grad-text">On demand.</span></h2>
+            <p>A fractional CMO is an experienced marketing leader who works with your organisation through a defined consultative engagement, guiding strategy, governance and performance in alignment with business objectives.</p>
+          </div>
+          <svg class="cmo-diagram reveal" viewBox="0 0 500 450" role="img" aria-label="Disconnected marketing channels converging into one strategic direction">
+            <defs><marker id="cmo-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#EE5A18" /></marker></defs>
+            <g fill="none" stroke="#0E0E0E" stroke-width="2" opacity=".35"><path d="M75 75L250 220M75 170L250 220M75 265L250 220M75 360L250 220" /></g>
+            <g fill="#FFFFFF" stroke="#0E0E0E" stroke-opacity=".25" stroke-width="2"><rect x="15" y="45" width="120" height="60" rx="12" /><rect x="15" y="140" width="120" height="60" rx="12" /><rect x="15" y="235" width="120" height="60" rx="12" /><rect x="15" y="330" width="120" height="60" rx="12" /></g>
+            <g font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#0E0E0E"><text x="75" y="80">Channels</text><text x="75" y="175">Teams</text><text x="75" y="270">Technology</text><text x="75" y="365">Investments</text></g>
+            <circle cx="250" cy="220" r="82" fill="#0E0E0E" />
+            <circle cx="250" cy="220" r="94" fill="none" stroke="#EE5A18" stroke-width="2" stroke-dasharray="5 7" />
+            <g fill="#FFFFFF" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700"><text x="250" y="212" font-size="30">CMO</text><text x="250" y="239" font-size="17">on Demand</text></g>
+            <path d="M344 220H385" stroke="#EE5A18" stroke-width="4" marker-end="url(#cmo-arrow)" />
+            <g fill="#EE5A18"><rect x="394" y="237" width="20" height="45" rx="3" /><rect x="422" y="211" width="20" height="71" rx="3" /><rect x="450" y="177" width="20" height="105" rx="3" /></g>
+            <g font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#0E0E0E"><text x="432" y="310">Governed</text><text x="432" y="329">Growth</text></g>
+          </svg>
+        </div>
+        <div class="container">
+          <div class="pv-why-grid pv-why-grid-3 cmo-stakeholders">
+            {stakeholders.map((s) => (
+              <article class="pv-why-card reveal">
+                <h3 class="pv-why-title">{s.title}</h3>
+                <p>{s.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Scope of Engagement -->
+      <section class="section pv-why-section" id="scope">
+        <div class="container">
+          <div class="reveal pv-head">
+            <div class="section-kicker">Scope of Engagement</div>
+            <h2 class="section-title">Five core <span class="grad-text">functional areas.</span></h2>
+            <p class="section-lead">What our CMO on Demand engagement covers.</p>
+          </div>
+          <div class="cmo-scope-list">
+            {scope.map((s, i) => (
+              <article class="cmo-scope reveal">
+                <div class="cmo-scope-head">
+                  <span class="pv-why-num">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 class="pv-why-title">{s.title}</h3>
+                </div>
+                <ul class="cmo-scope-items">
+                  {s.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Business Readiness -->
+      <BulletSection
+        kicker="Business Readiness"
+        title="When does your business need a CMO on Demand?"
+        lead="When marketing complexity begins to exceed your organisation's management capacity, senior strategic direction can become increasingly valuable."
+        items={readiness}
+      />
+      <div class="container cmo-readiness-cta reveal">
+        <a class="service-cta-btn" href="#contact" data-engagement="CMO on Demand">
+          <span>Discuss Your Marketing Priorities</span>
+          <Fragment set:html={arrow} />
+        </a>
+      </div>
+
+      <!-- Engagement Model -->
+      <section class="stats-section" id="engagement">
+        <div class="container">
+          <div class="stats-header reveal">
+            <div class="section-kicker">Engagement Model</div>
+            <h2 class="section-title">Structured engagement. <span class="grad-text">Sustained value creation.</span></h2>
+          </div>
+          <div class="stats-grid">
+            {engagement.map((e) => (
+              <article class="stat-card reveal">
+                <div class="stat-card-top">
+                  <span class="stat-card-value">{e.value}</span>
+                </div>
+                <p class="stat-card-text">{e.text}</p>
+                <span class="stat-card-line" aria-hidden="true"></span>
+              </article>
+            ))}
+          </div>
+          <p class="cmo-closing reveal">Strategic direction, governance, performance reviews and recommendations.</p>
+        </div>
+      </section>
+
+      <!-- Intended Business Outcomes -->
+      <BulletSection
+        kicker="Intended Business Outcomes"
+        title="From disconnected marketing to governed growth."
+        items={outcomes}
+      />
+      <p class="container cmo-note reveal">Outcomes depend on business maturity, resources, implementation and market conditions.</p>
+
+      <PageFaq kicker="Frequently Asked Questions" title="Understanding the engagement." faqs={faqs} />
+
+      <Contact
+        engagement="CMO on Demand"
+        kicker="Begin the Conversation"
+        title="Your business. Your teams. Your ambition."
+        lead="The right marketing leadership to connect them all. Tell us about your business and its marketing priorities. Explore whether CMO on Demand is the right next step."
+      />
+    </main>
+
+    <Footer />
+  </div>
+
+  <script>
+    import '@/scripts/site.ts';
+  </script>
+</Base>

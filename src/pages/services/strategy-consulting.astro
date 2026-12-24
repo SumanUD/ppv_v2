@@ -12,12 +12,11 @@ import serviceSchema from '@/data/seo/service-strategy.json';
 const faqs = pageFaqs['/services/strategy-consulting/'];
 
 const stats = [
-  { value: '81%', text: 'of consumers say trust influences purchase decisions before consideration even begins.', source: 'Edelman Trust Barometer' },
-  { value: '23%', text: 'higher revenue potential through consistent brand presentation across channels.', source: 'Lucidpress / Demand Metric' },
-  { value: '60%', text: 'of marketers say unclear positioning is one of the biggest barriers to effective marketing performance and differentiation.', source: 'Gartner Marketing Research' },
-  { value: '59%', text: 'of consumers prefer buying from brands they already recognise — even when newer alternatives are available.', source: 'Nielsen' },
-  { value: '64%', text: 'of consumers say shared values are the primary reason they build relationships with brands.', source: 'Harvard Business Review' },
-  { value: '75%', text: 'of consumers are more likely to remain loyal to brands that consistently deliver meaningful brand experiences.', source: 'Kantar BrandZ' },
+  // Each figure is linked to its original report (CON-04). Gartner 60% and Kantar 75% were removed: no source found.
+  { value: '81%', text: 'of consumers say trust in a brand is a deal breaker or deciding factor when considering a purchase.', source: 'Edelman Trust Barometer Special Report: In Brands We Trust?, 2019', url: 'https://www.edelman.com/research/trust-barometer-special-report-in-brands-we-trust' },
+  { value: '23%', text: 'average revenue increase organisations estimate from always presenting their brand consistently.', source: 'Demand Metric & Lucidpress, The Impact of Brand Consistency, 2016', url: 'https://www.prweb.com/releases/2016/11/prweb13829874.htm' },
+  { value: '59%', text: 'of global consumers prefer to buy new products from brands that are familiar to them.', source: 'Nielsen Global New Product Innovation Survey, 2015', url: 'https://www.nielsen.com/wp-content/uploads/sites/2/2019/04/Nielsen20Global20New20Product20Innovation20Report20June202015.pdf' },
+  { value: '64%', text: 'of consumers who have a relationship with a brand say shared values are the main reason.', source: 'Harvard Business Review / CEB, 2012', url: 'https://hbr.org/2012/05/three-myths-about-customer-eng' },
 ];
 
 const coverage = [
@@ -39,7 +38,7 @@ const workshops = [
 ];
 ---
 
-<Base title="Marketing Strategy Consulting | Platform Play Venture" description="Unclear positioning or scattered marketing? Get brand and growth strategy consulting built around your business goals. Book a strategy conversation." breadcrumbs={[{ name: 'Strategy & Consulting', path: '/services/strategy-consulting/' }]} schema={[serviceSchema, faqPageSchema('/services/strategy-consulting/', faqs)]}>
+<Base title="Marketing Strategy Consulting | Platform Play Venture" description="Marketing strategy consulting for Indian growth brands: positioning, brand and growth strategy built around your goals. Book a strategy conversation." breadcrumbs={[{ name: 'Strategy & Consulting', path: '/services/strategy-consulting/' }]} schema={[serviceSchema, faqPageSchema('/services/strategy-consulting/', faqs)]}>
   <ScrollProgress />
 
   <div class="site-shell is-ready">
@@ -60,7 +59,7 @@ const workshops = [
           </a>
           <div class="service-hero-eyebrow reveal"><span class="pulse-dot"></span><span>Service · 01</span></div>
           <h1 class="service-hero-title reveal">Marketing and <span class="grad-text">Brand Strategy Consulting</span> for Growth-Focused Leaders</h1>
-          <p class="service-hero-lead reveal">Structured decision-making built around the realities of the business, the behaviour of the market, and the direction the brand intends to grow towards.</p>
+          <p class="service-hero-lead reveal">Platform Play Venture offers marketing strategy consulting for founders and leadership teams across India. We build structured decisions around the realities of your business, the behaviour of your market, and the direction you want the brand to grow.</p>
         </div>
       </section>
 
@@ -69,7 +68,7 @@ const workshops = [
         <div class="container">
           <div class="reveal stats-header">
             <div class="section-kicker">The Market Tells the Story</div>
-            <h2 class="section-title">Six numbers behind <span class="grad-text">why strategy matters</span></h2>
+            <h2 class="section-title">Four numbers behind <span class="grad-text">why strategy matters</span></h2>
           </div>
           <div class="stats-grid">
             {stats.map((s) => (
@@ -81,7 +80,7 @@ const workshops = [
                   </span>
                 </div>
                 <p class="stat-card-text">{s.text}</p>
-                <div class="stat-card-source">{s.source}</div>
+                <div class="stat-card-source"><a href={s.url} target="_blank" rel="noopener">{s.source}</a></div>
                 <span class="stat-card-line" aria-hidden="true"></span>
               </article>
             ))}
@@ -314,8 +313,8 @@ const workshops = [
         <div class="container">
           <div class="reveal coverage-header">
             <div class="section-kicker">What We Cover</div>
-            <h2 class="section-title">Our marketing and brand <span class="grad-text">strategy consulting services</span></h2>
-            <p class="section-lead">Seven strategic surfaces, one integrated way of thinking.</p>
+            <h2 class="section-title">Our Marketing Strategy <span class="grad-text">Consulting Services</span></h2>
+            <p class="section-lead">Each engagement covers brand strategy consulting, growth strategy and brand positioning, so your marketing runs on one clear direction instead of separate campaigns. Seven strategic surfaces, one integrated way of thinking.</p>
           </div>
           <div class="coverage-grid">
             {coverage.map((c, i) => (
@@ -342,7 +341,7 @@ const workshops = [
         <div class="container">
           <div class="reveal workshops-header">
             <div class="section-kicker">How Strategy Is Built At PPV</div>
-            <h2 class="section-title">Our strategy consulting process: <span class="grad-text">extracted, not imposed</span></h2>
+            <h2 class="section-title">Our Marketing Strategy Consulting Process: <span class="grad-text">Extracted, Not Imposed</span></h2>
             <p class="section-lead">Every strategy engagement is built through structured workshops. The objective is not to apply pre-made frameworks — it is to extract sharper clarity directly from the people building the business. Some engagements may require two workshops. Others may evolve across five or more depending on complexity.</p>
           </div>
 
@@ -378,7 +377,7 @@ const workshops = [
         ]}
       />
 
-      <PageFaq title="Strategy consulting FAQs" faqs={faqs} />
+      <PageFaq title="Marketing Strategy Consulting FAQs" faqs={faqs} />
 
       <!-- ============== INSIGHTS TEASER ============== -->
       <section class="section service-teaser-section">

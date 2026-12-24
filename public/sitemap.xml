@@ -2,23 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://platformplayventure.com/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://platformplayventure.com/about/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://platformplayventure.com/contact/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://platformplayventure.com/services/strategy-consulting/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://platformplayventure.com/services/marketing-governance/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://platformplayventure.com/cmo-on-demand/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://platformplayventure.com/services/technology/</loc>
@@ -26,11 +30,11 @@
   </url>
   <url>
     <loc>https://platformplayventure.com/services/business-automation/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://platformplayventure.com/services/training/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://platformplayventure.com/products/</loc>
@@ -42,11 +46,15 @@
   </url>
   <url>
     <loc>https://platformplayventure.com/product/hrms/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://platformplayventure.com/insights/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://platformplayventure.com/insights/fractional-cmo-startups-d2c-india/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://platformplayventure.com/insights/how-to-define-brand-positioning/</loc>
@@ -54,6 +62,6 @@
   </url>
   <url>
     <loc>https://platformplayventure.com/insights/digital-transformation-in-marketing/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>

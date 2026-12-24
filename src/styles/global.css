@@ -4066,6 +4066,62 @@ a.footer-meta-val:hover { color: var(--teal-deep); }
 }
 
 /* ---------- Bottom bar ---------- */
+.footer-ask-ai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 24px 0;
+  margin-bottom: 0;
+  border-top: 1px solid var(--line);
+}
+.footer-ask-ai-text { max-width: 420px; }
+.footer-ask-ai-text .footer-heading { margin-bottom: 8px; }
+.footer-ask-ai-text p {
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.footer-ask-ai-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer-ask-ai-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--pearl);
+  color: var(--slate);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: transform 220ms ease, border-color 220ms ease, color 220ms ease, background 220ms ease;
+}
+.footer-ask-ai-list a:hover,
+.footer-ask-ai-list a:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--teal);
+  color: var(--teal-deep);
+  background: rgba(0, 196, 167, 0.06);
+}
+.footer-ask-ai-list svg { opacity: 0.55; }
+.footer-ask-ai-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ai);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ai) 18%, transparent);
+  flex-shrink: 0;
+}
 .footer-bottom {
   padding-top: 24px;
   border-top: 1px solid var(--line);
@@ -8970,6 +9026,9 @@ html, body { max-width: 100vw; }
   text-transform: uppercase;
   color: var(--orange-deep);
 }
+.stat-card-source a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(238, 90, 24, 0.35); }
+.stat-card-source a:hover { text-decoration-color: currentColor; }
+@media (min-width: 981px) { .stats-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; } }
 .stat-card-line {
   display: block;
   height: 3px;
@@ -9978,6 +10037,10 @@ html, body { max-width: 100vw; }
   height: auto;
 }
 /* A lone post gets one wide card; two posts get two wider centred columns. */
+/* Three latest posts: one row on wide screens, otherwise the default two columns. */
+@media (min-width: 1100px) {
+  .insights-grid.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .insights-grid.is-single,
 .insights-index-grid.is-single {
   grid-template-columns: minmax(0, 880px);
@@ -10536,6 +10599,12 @@ html, body { max-width: 100vw; }
   line-height: 1.65;
   color: var(--steel);
   max-width: 78ch;
+}
+.pv-compliance-note {
+  margin: clamp(22px, 2.6vw, 32px) 0 0;
+  max-width: 68ch;
+  font-size: 1rem; line-height: 1.65;
+  color: var(--charcoal);
 }
 .pv-head-dark .pv-head-lead { color: var(--text-mist); opacity: 0.78; }
 .pv-head-dark .section-title { color: var(--pearl); }
@@ -11194,6 +11263,17 @@ html, body { max-width: 100vw; }
 .thank-you-note { margin-top: 18px; color: var(--haze); font-size: 0.98rem; }
 .thank-you-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .thank-you-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.not-found-links {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px 24px; margin: 22px 0 0; padding: 0; list-style: none; max-width: 760px;
+}
+.not-found-links a {
+  display: inline-flex; padding: 6px 0;
+  color: var(--ink); font-weight: 600;
+  text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.not-found-links a:hover { color: var(--orange-primary); text-decoration-color: currentColor; }
 
 /* =====================================================================
    Functional audit fixes (Nov 2026)
@@ -11449,10 +11529,12 @@ button.footer-newsletter-cta {
   background: #16A34A; color: #fff;
   box-shadow: 0 10px 24px rgba(22, 163, 74, 0.3);
 }
-.lead-success-title {
+.lead-success-title,
+.lead-success .lead-success-title {
   margin: 16px 0 8px;
   font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(1.3rem, 2.2vw, 1.6rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+  line-height: 1.2; max-width: none;
 }
 .lead-success-sub { margin: 0 0 12px; font-weight: 600; color: var(--steel); }
 .lead-success p { font-size: 0.98rem; line-height: 1.65; color: var(--charcoal); max-width: 52ch; margin-left: auto; margin-right: auto; }
@@ -11496,6 +11578,14 @@ button.footer-newsletter-cta {
 .ppv-dialog-close:hover { border-color: var(--orange-primary); color: var(--orange-primary); }
 .brief-dialog .lead-field input { border-radius: 14px; }
 body.dialog-open { overflow: hidden; }
+/* A modal dialog sits in the browser's top layer, above the custom cursor
+   elements, so restore the native cursor inside it and hide the custom one. */
+body.dialog-open .cursor-dot,
+body.dialog-open .cursor-ring { display: none; }
+body.has-custom-cursor .ppv-dialog,
+body.has-custom-cursor .ppv-dialog * { cursor: auto; }
+body.has-custom-cursor .ppv-dialog :is(button, a, label, [type="checkbox"]) { cursor: pointer; }
+body.has-custom-cursor .ppv-dialog :is(input:not([type="checkbox"]), textarea) { cursor: text; }
 
 /* ---------- DMS: modules carousel ---------- */
 .mod-carousel { position: relative; outline: none; }
@@ -11843,6 +11933,88 @@ h3.faq-q { margin: 0; }
 .lab-panel-link { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 0.9rem; color: var(--amber-warm); }
 .lab-accordion-light .lab-panel-link { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 
+/* ---------- about: leadership ---------- */
+.leadership-header { max-width: 720px; margin-bottom: clamp(28px, 4vw, 48px); }
+.leader-card {
+  display: grid;
+  grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  padding: clamp(22px, 3vw, 40px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+.leader-media { position: sticky; top: 110px; }
+.leader-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 8px);
+  background: #9a9ca3;
+}
+.leader-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--pearl);
+  color: var(--slate);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: border-color 220ms ease, color 220ms ease;
+}
+.leader-linkedin:hover { border-color: #0A66C2; color: #0A66C2; }
+.leader-name {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+.leader-role {
+  margin: 6px 0 22px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange-primary);
+}
+.leader-role span { color: var(--line-strong); margin: 0 4px; }
+.leader-body > p:not(.leader-role) { margin: 0 0 14px; font-size: 1.02rem; line-height: 1.75; color: var(--charcoal); }
+.leader-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 26px 0 0;
+}
+.leader-values > div {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(238, 90, 24, 0.06);
+  border: 1px solid rgba(238, 90, 24, 0.18);
+}
+.leader-values dt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange-primary);
+}
+.leader-values dd { margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--ink); }
+@media (max-width: 860px) {
+  .leader-card { grid-template-columns: 1fr; }
+  .leader-media { position: static; max-width: 320px; }
+  .leader-values { grid-template-columns: 1fr; }
+}
+
 /* ---------- insights hub ---------- */
 .insight-index-card-body h3 {
   margin: 10px 0 8px;
@@ -11906,3 +12078,38 @@ h3.faq-q { margin: 0; }
 .solutions-carousel .solution-card { min-height: 460px; display: flex; flex-direction: column; }
 .solutions-carousel .solution-card .solution-cta { margin-top: auto; align-self: flex-start; }
 @media (max-width: 768px) { .solutions-carousel .solutions-grid { height: 600px; } .solutions-carousel .solution-card { min-height: 0; } }
+
+/* ---------- CMO on Demand page ---------- */
+.cmo-page .cmo-hero-secondary { align-self: center; }
+.cmo-closing {
+  margin: clamp(28px, 3vw, 40px) auto 0; text-align: center; max-width: 60ch;
+  font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 600; letter-spacing: -0.015em; color: var(--ink);
+}
+.cmo-proposition { align-items: center; }
+.cmo-diagram { width: 100%; max-width: 480px; height: auto; display: block; justify-self: center; }
+.cmo-stakeholders { margin-top: clamp(28px, 3vw, 44px); }
+.cmo-scope-list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.cmo-scope {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 30px;
+  padding: clamp(22px, 2.4vw, 30px) 0; border-bottom: 1px solid var(--line);
+}
+.cmo-scope-head .pv-why-title { margin-top: 6px; }
+.cmo-scope-items { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; color: var(--steel); font-size: 0.95rem; line-height: 1.6; }
+.cmo-scope-items li { margin-bottom: 9px; break-inside: avoid; }
+.cmo-scope-items li::marker { color: var(--orange-primary); }
+.cmo-readiness-cta { display: flex; justify-content: center; margin-top: -24px; margin-bottom: clamp(40px, 5vw, 72px); }
+.cmo-note { display: block; text-align: center; margin-top: -24px; margin-bottom: clamp(32px, 4vw, 56px); font-size: 0.82rem; color: var(--steel); }
+@media (max-width: 760px) {
+  .cmo-scope { grid-template-columns: 1fr; gap: 12px; }
+  .cmo-scope-items { columns: 1; }
+}
+
+/* Nav: one-line labels; on tablet widths drop the wordmark text so the extra "CMO on Demand" link fits. */
+@media (min-width: 769px) {
+  .nav-links a, .nav-links .nav-dropdown-trigger { white-space: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav .wordmark-name { display: none; }
+  .nav-links { gap: clamp(10px, 1.6vw, 20px); font-size: 0.88rem; }
+}

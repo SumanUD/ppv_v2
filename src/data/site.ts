@@ -19,7 +19,7 @@ export const contact = {
 
 export const fullAddress = `${contact.address.street}, ${contact.address.locality}, ${contact.address.region} ${contact.address.postalCode}`;
 
-export const website = 'https://www.platformplayventure.com';
+export const website = 'https://platformplayventure.com/';
 
 /** Only channels PPV actively runs. */
 export const social = {

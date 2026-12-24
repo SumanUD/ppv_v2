@@ -1,0 +1,50 @@
+---
+import { mitulDas } from '@/data/insights';
+
+// Bio supplied by PPV ("WEBSITE BIO FOR PPV ABOUT SECTION", option 1), lightly copy-edited.
+const leader = {
+  name: mitulDas.name,
+  role: 'Growth-Focused Marketing Strategist',
+  focus: 'Business Growth & Digital Transformation',
+  photo: '/team/mitul-das.webp',
+  linkedin: mitulDas.url,
+  bio: [
+    'Mitul Das is a techno-marketer and business strategist with 26+ years of experience at the intersection of business strategy, marketing and technology, enabling sustainable, future-led transformation.',
+    'He has led transformation initiatives for brands including Tata Agrico, Excel Home Decor, MS Life Steel and Star, through business-focused strategy, digital-first profile design and management, and data-led optimisation.',
+    'He also specialises in designing actionable marketing strategy for startups and social sector organisations, and has worked extensively on designing funding-focused marketing campaigns.',
+    'He spent the first decade of his career with Big Four firms, and subsequently ventured into entrepreneurship, conceptualising and building businesses including UrsDigitally and Quantyra Analytics.',
+    'With a Master’s degree in Computer Science from Jadavpur University and a Diploma in Strategic Management from IIM Calcutta, Mitul brings together strategic thinking, technology-led transformation and marketing expertise. He is currently pursuing an AI-led Marketing certification from IIT Kharagpur.',
+    'At Platform Play Venture (PPV), his focus is on helping businesses design a technology- and data-led marketing playbook that leads to sustainable growth.',
+  ],
+  passion: 'Market to Connect & Solving Lateral Puzzles',
+  belief: 'Innovation-led Ideation, Impact-driven Execution',
+};
+---
+<section class="section leadership-section" id="leadership">
+  <div class="container">
+    <div class="leadership-header reveal">
+      <div class="section-kicker">Leadership</div>
+      <h2 class="section-title">The people <span class="grad-text">behind PPV</span></h2>
+    </div>
+
+    <article class="leader-card reveal" id="mitul-das">
+      <div class="leader-media">
+        <img src={leader.photo} alt={`${leader.name}, ${leader.role} at Platform Play Venture`} width="600" height="600" loading="lazy" decoding="async" />
+        <a class="leader-linkedin" href={leader.linkedin} target="_blank" rel="noopener" aria-label={`${leader.name} on LinkedIn (opens in a new tab)`}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <div class="leader-body">
+        <h3 class="leader-name">{leader.name}</h3>
+        <p class="leader-role">{leader.role} <span aria-hidden="true">|</span> {leader.focus}</p>
+        {leader.bio.map((p) => <p>{p}</p>)}
+        <dl class="leader-values">
+          <div><dt>Passion</dt><dd>{leader.passion}</dd></div>
+          <div><dt>Belief</dt><dd>{leader.belief}</dd></div>
+        </dl>
+      </div>
+    </article>
+  </div>
+</section>

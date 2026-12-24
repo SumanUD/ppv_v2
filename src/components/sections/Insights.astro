@@ -16,11 +16,11 @@ const latest = insights.slice(0, 4);
       <p class="section-lead">Field notes from working with brands at the thinking layer — what we observe, what we test, and what we learn while shaping strategy, perception, and decisions.</p>
     </div>
 
-    <div class:list={['insights-grid', { 'is-single': latest.length === 1 }]}>
+    <div class:list={['insights-grid', { 'is-single': latest.length === 1, 'is-three': latest.length === 3 }]}>
       {latest.map((e) => (
         <article class="insight-card reveal">
           <a class="insight-card-media" href={insightPath(e.slug)} tabindex="-1" aria-hidden="true">
-            <img src={e.image} alt="" width={e.imageWidth} height={e.imageHeight} loading="lazy" decoding="async" />
+            <img src={e.image} alt={e.cardAlt} width={e.imageWidth} height={e.imageHeight} loading="lazy" decoding="async" />
           </a>
           <div class="insight-card-body">
             <div class="insight-card-tag">

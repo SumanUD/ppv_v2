@@ -5,21 +5,30 @@
   "name": "PPV HRMS",
   "alternateName": "PPV Human Resource Management System",
   "applicationCategory": "BusinessApplication",
-  "applicationSubCategory": "HRMS and payroll software",
-  "operatingSystem": "Web",
+  "applicationSubCategory": "HR and payroll software",
+  "operatingSystem": "Web browser",
   "url": "https://platformplayventure.com/product/hrms/",
   "description": "HRMS software covering employee records, attendance, leave, payroll, recruitment, performance, assets and employee self-service.",
   "publisher": {
     "@id": "https://platformplayventure.com/#organization"
   },
   "featureList": [
-    "Employee management",
-    "Recruitment and onboarding",
-    "Attendance and leave",
-    "Payroll processing",
-    "Performance management",
-    "Asset management",
+    "Employee records",
+    "Attendance",
+    "Leave",
+    "Payroll",
+    "PF",
+    "ESI",
+    "Professional Tax",
+    "TDS",
+    "Recruitment",
+    "Performance",
     "Employee self-service",
-    "Reporting and analytics"
-  ]
+    "Biometric integration"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "url": "https://platformplayventure.com/contact/",
+    "availability": "https://schema.org/InStock"
+  }
 }

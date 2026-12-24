@@ -1,27 +1,23 @@
 # robots.txt for platformplayventure.com
-
-# --- Aggressive scrapers ---
 User-agent: Bytespider
 Disallow: /
 
 User-agent: MJ12bot
 Disallow: /
 
-User-agent: DotBot
+User-agent: dotbot
 Disallow: /
 
 User-agent: BLEXBot
 Disallow: /
 
-# SEO audit crawlers (AhrefsBot, SemrushBot, DataForSeoBot) and Common Crawl
-# (CCBot) are allowed so PPV can audit its own site and stay visible to AI
-# systems trained on open web data (SEO sheet, Nov 2026).
+User-agent: DataForSeoBot
+Disallow: /
 
-# --- everyone else ---
 User-agent: *
 Disallow: /cgi-bin/
-Disallow: /wp-admin/
 Disallow: /admin/
-Disallow: /api/
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
 
 Sitemap: https://platformplayventure.com/sitemap.xml

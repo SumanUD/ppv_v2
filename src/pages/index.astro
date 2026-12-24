@@ -19,9 +19,10 @@ import { organizationSchema, websiteSchema, faqSchema } from '@/data/schema';
 
 <Base
   title="Business Growth Consulting Firm | Platform Play Venture"
-  description="Unclear direction or fragmented marketing? Platform Play Venture is a strategic growth company for leaders. Talk to our strategists today."
+  description="Business growth consulting for Indian SMEs: strategy, fractional CMO, technology and training connected into one system. Talk to our strategists."
   schema={[organizationSchema, websiteSchema, faqSchema]}
 >
+  <link slot="head" rel="preload" as="image" href="/planets.webp" type="image/webp" fetchpriority="high" />
   <ScrollProgress />
 
   <div class="site-shell">

@@ -68,7 +68,8 @@ const seo = isDms
     }
   : {
       title: 'HRMS Software in India: HR & Payroll System | PPV HRMS',
-      description: 'PPV HRMS is HR and payroll software for Indian businesses: attendance, leave, payroll, recruitment, performance and self-service in one system. Book a demo.',
+      description: 'PPV HRMS is HRMS software for Indian businesses: payroll with PF, ESI, PT and TDS, attendance, leave and self-service in one system. Book a demo.',
+      lead: 'PPV HRMS is HRMS software built for Indian businesses. It digitises the complete employee lifecycle, from onboarding and attendance to payroll, statutory compliance and offboarding.',
       h1: ['PPV HRMS:', 'HRMS Software', 'for HR, Payroll and Workforce Management'],
       sub: 'One platform. Complete workforce management.',
       answer: 'PPV HRMS is a human resource management system that brings employee records, attendance, leave, payroll, recruitment, onboarding, performance, assets and employee self-service into one platform. It replaces spreadsheets and disconnected tools with a single source of HR data, with role-based access for sensitive information.',
@@ -84,6 +85,12 @@ const dmsVsErp = [
   { name: 'PPV DMS', scope: 'The distribution channel: supplier → distributor → dealer → customer', channel: 'Every tier on one data core, each seeing only its own data', units: 'IMEI / serial-level tracking for every unit', after: 'Warranty and RMA linked to the same unit record' },
 ];
 const roleLabel = (r: string) => r.replace('-', ' ');
+const hrmsCompliance = [
+  { title: 'Provident Fund (PF)', text: 'Employee and employer contributions calculated in payroll.' },
+  { title: 'ESI', text: 'Contributions for eligible employees.' },
+  { title: 'Professional Tax', text: 'State-wise deductions.' },
+  { title: 'TDS', text: 'Tax deducted at source on salary.' },
+];
 const slotFor = (i: number, n: number) => (i === 0 ? 'active' : i === 1 ? 'next' : i === n - 1 ? 'prev' : 'far');
 ---
 
@@ -117,7 +124,7 @@ const slotFor = (i: number, n: number) => (i === 0 ? 'active' : i === 1 ? 'next'
           </div>
           <h1 class="service-hero-title reveal">{seo.h1[0]} <span class="grad-text">{seo.h1[1]}</span> {seo.h1[2]}</h1>
           <p class="service-hero-sub reveal">{seo.sub}</p>
-          <p class="service-hero-lead reveal">{product.tagline}</p>
+          <p class="service-hero-lead reveal">{(!isDms && seo.lead) || product.tagline}</p>
 
           <div class="pv-hero-metrics reveal">
             {product.metrics.map((m) => (
@@ -135,7 +142,7 @@ const slotFor = (i: number, n: number) => (i === 0 ? 'active' : i === 1 ? 'next'
         <div class="container pv-overview-inner">
           <div class="reveal pv-overview-side">
             <div class="section-kicker">Overview</div>
-            <h2 class="section-title">What is <span class="grad-text">{product.name}?</span></h2>
+            <h2 class="section-title">{isDms ? <>What is <span class="grad-text">{product.name}?</span></> : <>What Is <span class="grad-text">PPV HRMS Software?</span></>}</h2>
           </div>
           <div class="pv-overview-body reveal">
             <p class="pv-answer">{seo.answer}</p>
@@ -434,6 +441,27 @@ const slotFor = (i: number, n: number) => (i === 0 ? 'active' : i === 1 ? 'next'
             </div>
           </section>
 
+          <!-- ============== HRMS: STATUTORY COMPLIANCE ============== -->
+          <section class="section pv-why-section pv-compliance-section">
+            <div class="container">
+              <div class="reveal pv-head">
+                <div class="section-kicker">Statutory Compliance</div>
+                <h2 class="section-title">HR and Payroll Software With <span class="grad-text">Indian Statutory Compliance</span></h2>
+                <p class="pv-head-lead">PPV HRMS runs payroll with the deductions Indian employers have to get right every month.</p>
+              </div>
+              <div class="pv-why-grid">
+                {hrmsCompliance.map((c, i) => (
+                  <article class="pv-why-card reveal">
+                    <div class="pv-why-num">{String(i + 1).padStart(2, '0')}</div>
+                    <h3 class="pv-why-title">{c.title}</h3>
+                    <p>{c.text}</p>
+                  </article>
+                ))}
+              </div>
+              <p class="pv-compliance-note reveal">Payroll, attendance and leave sit in the same system, so salary is calculated from the same records HR already maintains.</p>
+            </div>
+          </section>
+
           <!-- ============== HRMS: LIFECYCLE ============== -->
           <section class="section pv-lifecycle-section">
             <div class="container">
@@ -574,7 +602,7 @@ const slotFor = (i: number, n: number) => (i === 0 ? 'active' : i === 1 ? 'next'
             <div class="container">
               <div class="reveal pv-head">
                 <div class="section-kicker">Business Impact</div>
-                <h2 class="section-title">Benefits of <span class="grad-text">PPV HRMS</span></h2>
+                <h2 class="section-title">Benefits of PPV HRMS <span class="grad-text">for Growing Indian Companies</span></h2>
               </div>
               <div class="pv-why-grid">
                 {hrmsWhy.map((w) => (
@@ -870,7 +898,7 @@ const slotFor = (i: number, n: number) => (i === 0 ? 'active' : i === 1 ? 'next'
         </section>
       )}
 
-      {faqs.length > 0 && <PageFaq title={`${product.name} FAQs`} faqs={faqs} />}
+      {faqs.length > 0 && <PageFaq title={isDms ? `${product.name} FAQs` : 'HRMS Software FAQs'} faqs={faqs} />}
 
       <!-- ============== CTA ============== -->
       <section class="section service-cta-section">

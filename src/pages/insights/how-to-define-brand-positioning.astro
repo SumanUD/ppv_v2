@@ -47,13 +47,15 @@ const schema = [
     headline: post.title,
     description: post.schemaDescription,
     image: new URL(post.image, Astro.site).href,
-    author: { '@type': 'Person', name: post.author.name, url: post.author.url },
+    author: { '@type': 'Person', '@id': post.author.id, name: post.author.name, url: post.author.url },
     publisher: {
       '@type': 'Organization',
+      '@id': organizationSchema['@id'],
       name: organizationSchema.name,
       logo: { '@type': 'ImageObject', url: organizationSchema.logo.url },
     },
     datePublished: post.published,
+    dateModified: post.modified ?? post.published,
   },
   {
     '@context': 'https://schema.org',

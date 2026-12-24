@@ -5,7 +5,9 @@ const SITE = 'https://platformplayventure.com/';
 
 export const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  // ProfessionalService adds the local-business fields (hours, area served).
+  // geo and hasMap are left out until the GBP listing's coordinates and share link are supplied.
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': `${SITE}#organization`,
   name: 'Platform Play Venture',
   alternateName: 'PPV',
@@ -13,18 +15,21 @@ export const organizationSchema = {
   logo: {
     '@type': 'ImageObject',
     '@id': `${SITE}#logo`,
-    url: `${SITE}newlogo.png`,
+    url: `${SITE}logo-512.png`,
+    width: 512,
+    height: 512,
     caption: 'Platform Play Venture',
   },
-  image: `${SITE}newlogo.png`,
+  image: `${SITE}logo-512.png`,
   description:
     'Platform Play Venture is a strategic growth company that brings strategy, consulting, technology and marketing governance, through a fractional CMO approach, into one connected structure built on clarity, direction and momentum.',
   slogan: 'Clarity, Direction, Momentum',
+  foundingDate: '2023',
   email: contact.email,
   telephone: contact.phone,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: contact.address.street,
+    streetAddress: `${contact.address.street}, Bhowanipore`,
     addressLocality: contact.address.city,
     addressRegion: contact.address.region,
     postalCode: contact.address.postalCode,
@@ -45,6 +50,15 @@ export const organizationSchema = {
       },
     },
   ],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
+  areaServed: { '@type': 'Country', name: 'India' },
   sameAs: Object.values(social),
   knowsAbout: [
     'Strategic growth',

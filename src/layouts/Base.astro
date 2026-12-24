@@ -70,10 +70,10 @@ if (breadcrumbs.length) {
   <meta name="theme-color" content="#F8F6F1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
-  {noindex && <meta name="robots" content="noindex, follow" />}
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
 
-  <link rel="icon" type="image/png" href="/newlogo.png" />
+  <link rel="icon" type="image/png" href="/favicon-64.png" />
+  <link rel="apple-touch-icon" href="/logo-512.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -94,6 +94,8 @@ if (breadcrumbs.length) {
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
+
+  <slot name="head" />
 
   {jsonLd.map((data) => (
     <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />

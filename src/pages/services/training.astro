@@ -22,6 +22,21 @@ const covers = [
   { title: 'Sales and marketing alignment', text: 'How the two teams share targets, language and handovers.' },
 ];
 
+const programmeSteps = [
+  { title: '1. Diagnose', text: "We start by understanding your team's current capability, your marketing goals and where decisions get stuck." },
+  { title: '2. Design', text: 'We choose the modules that matter for your business and build them around your own brand, market and data.' },
+  { title: '3. Deliver', text: 'Sessions combine short frameworks with work on your real briefs, plans and campaigns.' },
+  { title: '4. Apply and reinforce', text: 'Teams apply what they learn to live work, and we review the results with them.' },
+];
+
+const outcomes = [
+  'Write a clear brief that agencies can act on.',
+  'Connect each campaign to a business goal and a measure.',
+  "Explain the brand's positioning in the same words across teams.",
+  'Read marketing data and decide what to stop, keep or scale.',
+  'Run a monthly marketing review without outside help.',
+];
+
 const audience = [
   'Marketing managers stepping into leadership roles',
   'In-house teams that work with several agencies',
@@ -93,6 +108,26 @@ const audience = [
         </div>
       </section>
 
+      <section class="section pv-phases-section">
+        <div class="container">
+          <div class="reveal pv-head">
+            <div class="section-kicker">Delivery</div>
+            <h2 class="section-title">How a Marketing Leadership <span class="grad-text">Development Program Runs</span></h2>
+          </div>
+          <ol class="pv-phase-list">
+            {programmeSteps.map((s, i) => (
+              <li class="pv-phase reveal">
+                <span class="pv-phase-num">{String(i + 1).padStart(2, '0')}</span>
+                <span class="pv-phase-body">
+                  <h3 class="pv-phase-title">{s.title}</h3>
+                  <span class="pv-phase-text">{s.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <BulletSection kicker="Audience" title="Who the programme is for" items={audience} />
 
       <section class="section system-section">
@@ -104,6 +139,8 @@ const audience = [
           </div>
         </div>
       </section>
+
+      <BulletSection kicker="Outcomes" title="What Your Team Can Do After the Training" items={outcomes} />
 
       <PageFaq title="Marketing training FAQs" faqs={faqs} />
 

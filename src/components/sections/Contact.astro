@@ -7,8 +7,10 @@ interface Props {
   title?: string;
   kicker?: string;
   lead?: string;
+  /** Default engagement type for the form's hidden field and info panel. */
+  engagement?: string;
 }
-const { title, kicker = 'Ready to Transform', lead = "Let's turn your data, strategy, and curiosity into decisions that move markets." } = Astro.props;
+const { title, engagement = 'Strategic', kicker = 'Ready to Transform', lead = "Let's turn your data, strategy, and curiosity into decisions that move markets." } = Astro.props;
 ---
 <section class="contact-section" id="contact">
   <div class="contact-aurora" aria-hidden="true">
@@ -33,7 +35,7 @@ const { title, kicker = 'Ready to Transform', lead = "Let's turn your data, stra
       <form class="contact-form reveal" action="/api/contact" method="POST" novalidate data-contact-form>
         <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <input type="hidden" name="form" value="contact" />
-        <input type="hidden" name="engagement" value="Strategic" data-engagement-input />
+        <input type="hidden" name="engagement" value={engagement} data-engagement-input />
         <div class="contact-form-head">
           <div class="contact-form-status">
             <span class="pulse-dot"></span>
@@ -172,7 +174,7 @@ const { title, kicker = 'Ready to Transform', lead = "Let's turn your data, stra
             </div>
             <div>
               <span class="contact-meta-label">Engagement</span>
-              <span class="contact-meta-val" data-engagement-display>Strategic</span>
+              <span class="contact-meta-val" data-engagement-display>{engagement}</span>
             </div>
             <div>
               <span class="contact-meta-label">Fit Check</span>

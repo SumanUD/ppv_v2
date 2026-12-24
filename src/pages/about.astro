@@ -15,18 +15,38 @@ import PartnershipPhilosophy from '@/components/sections/about/PartnershipPhilos
 import WhoWeWorkBestWith from '@/components/sections/about/WhoWeWorkBestWith.astro';
 import AboutCta from '@/components/sections/about/AboutCta.astro';
 import AboutIntro from '@/components/sections/about/AboutIntro.astro';
+import Leadership from '@/components/sections/about/Leadership.astro';
 import PageFaq from '@/components/PageFaq.astro';
 import { pageFaqs, faqPageSchema } from '@/data/faqs';
+import { mitulDas } from '@/data/insights';
 import aboutSchema from '@/data/seo/about.json';
 
 const faqs = pageFaqs['/about/'];
+
+// Person node for the Leadership section; @id matches the blog post author.
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': mitulDas.id,
+  name: mitulDas.name,
+  jobTitle: 'Growth-Focused Marketing Strategist',
+  description: 'Techno-marketer and business strategist with 26+ years of experience across business strategy, marketing and technology.',
+  worksFor: { '@id': 'https://platformplayventure.com/#organization' },
+  url: 'https://platformplayventure.com/about/#leadership',
+  image: 'https://platformplayventure.com/team/mitul-das.webp',
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Jadavpur University' },
+    { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Management Calcutta' },
+  ],
+  sameAs: [mitulDas.url],
+};
 ---
 
 <Base
   title="About Us | Strategic Growth Company in Kolkata | PPV"
   description="Platform Play Venture is a Kolkata-based strategic growth company combining strategy, fractional CMO governance, technology and training. See how we work."
   breadcrumbs={[{ name: 'About', path: '/about/' }]}
-  schema={[aboutSchema, faqPageSchema('/about/', faqs)]}
+  schema={[aboutSchema, personSchema, faqPageSchema('/about/', faqs)]}
 >
   <ScrollProgress />
 
@@ -43,6 +63,7 @@ const faqs = pageFaqs['/about/'];
       <MarketChanging />
       <Vector />
       <PartnershipPhilosophy />
+      <Leadership />
       <WhoWeWorkBestWith />
       <PageFaq title="Frequently asked questions about Platform Play Venture" faqs={faqs} />
       <AboutCta />
