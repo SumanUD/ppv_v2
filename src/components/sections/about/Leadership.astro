@@ -38,7 +38,7 @@ const leader = {
 
       <div class="leader-body">
         <h3 class="leader-name">{leader.name}</h3>
-        <p class="leader-role">{leader.role} <span aria-hidden="true">|</span> {leader.focus}</p>
+        <p class="leader-role"><span class="leader-role-part">{leader.role}</span> <span class="leader-role-sep" aria-hidden="true">|</span> <span class="leader-role-part">{leader.focus}</span></p>
         {leader.bio.map((p) => <p>{p}</p>)}
         <dl class="leader-values">
           <div><dt>Passion</dt><dd>{leader.passion}</dd></div>

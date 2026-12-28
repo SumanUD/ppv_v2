@@ -1106,6 +1106,21 @@ function setupRbac() {
 }
 
 // =================== Init ===================
+// Comparison tables stack into cards on phones (see "Responsive tables" in
+// global.css). Give each data cell its column heading as a data-label so the
+// stacked card can show what each value means.
+function setupTableLabels() {
+  document.querySelectorAll<HTMLTableElement>('table.article-table, table.compare-table').forEach((table) => {
+    const heads = [...(table.tHead?.rows[0]?.cells ?? [])].map((c) => (c.textContent || '').trim());
+    if (!heads.length) return;
+    [...table.tBodies].forEach((tb) => [...tb.rows].forEach((row) => {
+      [...row.cells].forEach((cell, i) => {
+        if (cell.tagName === 'TD' && heads[i] && !cell.dataset.label) cell.dataset.label = heads[i];
+      });
+    }));
+  });
+}
+
 function init() {
   setupLoader();
   setupNav();
@@ -1127,6 +1142,7 @@ function init() {
   setupRbac();
   setupCursor();
   setupHashLanding();
+  setupTableLabels();
 }
 
 if (document.readyState === 'loading') {

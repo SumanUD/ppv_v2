@@ -485,6 +485,10 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   min-height: 100vh;
   opacity: 1;
+  /* Mobile browsers ignore body overflow-x for layout width, so any wide child
+     (carousel side cards, decorative blobs) would zoom the whole page out.
+     clip (not hidden) keeps position: sticky working. */
+  overflow-x: clip;
 }
 .site-shell.is-ready { opacity: 1; }
 
@@ -11987,7 +11991,7 @@ h3.faq-q { margin: 0; }
   text-transform: uppercase;
   color: var(--orange-primary);
 }
-.leader-role span { color: var(--line-strong); margin: 0 4px; }
+.leader-role-sep { color: var(--line-strong); margin: 0 4px; }
 .leader-body > p:not(.leader-role) { margin: 0 0 14px; font-size: 1.02rem; line-height: 1.75; color: var(--charcoal); }
 .leader-values {
   display: grid;
@@ -12112,4 +12116,149 @@ h3.faq-q { margin: 0; }
 @media (min-width: 769px) and (max-width: 1024px) {
   .nav .wordmark-name { display: none; }
   .nav-links { gap: clamp(10px, 1.6vw, 20px); font-size: 0.88rem; }
+}
+
+/* ---------- Client logos ---------- */
+.clients-head { text-align: center; max-width: 760px; margin: 0 auto clamp(32px, 4vw, 52px); }
+.clients-head .section-kicker { margin-left: auto; margin-right: auto; }
+.clients-grid {
+  list-style: none; margin: 0 auto; padding: 0; max-width: 1180px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 1.6vw, 20px);
+}
+.client-card { flex: 0 1 calc((100% - 3 * clamp(14px, 1.6vw, 20px)) / 4); min-width: 200px; }
+.client-link { min-width: 0; overflow: hidden; }
+.client-link {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  height: 120px; padding: 22px 28px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: transform 320ms cubic-bezier(0.2, 0.82, 0.22, 1), border-color 240ms ease, box-shadow 240ms ease;
+}
+a.client-link:hover { transform: translateY(-4px); border-color: rgba(238, 90, 24, 0.32); box-shadow: 0 18px 40px rgba(14, 14, 14, 0.08); }
+.client-link img { min-width: 0; flex-shrink: 1; max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
+.client-name-inline { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: #1d3c45; }
+.client-wordmark { font-family: 'Space Grotesk', sans-serif; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.12em; color: var(--ink); }
+@media (max-width: 900px) { .client-card { flex-basis: calc((100% - 2 * 14px) / 3); min-width: 0; } }
+@media (max-width: 600px) { .client-card { flex-basis: calc((100% - 14px) / 2); } .client-link { height: 96px; padding: 16px 18px; } .client-link img { max-height: 42px; } .client-name-inline { font-size: 1.05rem; } .client-wordmark { font-size: 1.3rem; } }
+
+/* =========================================================
+   Mobile polish pass (Dec 2026) — fixes found in a 375px audit
+   ========================================================= */
+@media (max-width: 600px) {
+  /* Kicker pills: long labels wrap; keep the dot aligned and text centred. */
+  .section-kicker { max-width: 100%; text-align: center; line-height: 1.45; }
+  .section-kicker::before { flex-shrink: 0; }
+
+  /* Contact card: the long email address broke mid-word. */
+  .contact-channel a { font-size: 0.84rem; overflow-wrap: anywhere; }
+
+  /* Solutions carousel: side cards showed half-cut text through the glass. */
+  .solutions-carousel .solution-card[data-slot="next"],
+  .solutions-carousel .solution-card[data-slot="prev"] { opacity: 0.22; filter: blur(1.5px) saturate(0.7); }
+  .solutions-carousel .solution-card[data-slot="far"] { opacity: 0; }
+}
+
+/* Dark-section leads were using the light-background slate colour. */
+.way-intro .section-lead,
+.partnership-header .section-lead { color: rgba(232, 228, 218, 0.74); margin-left: auto; margin-right: auto; }
+
+@media (max-width: 600px) {
+  /* Contact form: grid-to-grid margins doubled the gap between some fields. */
+  .contact-form .form-grid + .form-grid,
+  .contact-form .form-grid + .form-field-full { margin-top: 12px; }
+
+  /* Leadership role: stack the two parts instead of stranding the "|". */
+  .leader-role { display: flex; flex-direction: column; gap: 4px; }
+  .leader-role-sep { display: none; }
+
+  /* Photo accordion cards: body text needs a darker scrim over busy photos. */
+  .lab-panel-scrim,
+  .lab-panel.is-active .lab-panel-scrim { background: linear-gradient(180deg, rgba(14, 14, 14, 0.25) 0%, rgba(14, 14, 14, 0.6) 40%, rgba(14, 14, 14, 0.92) 100%); }
+
+  /* CMO hub diagram labels were ~8px at phone width. */
+  .cmo-diagram text { font-size: 19px; }
+  .cmo-diagram g[font-size="15"] { font-size: 19px; }
+}
+
+/* ---------- Responsive tables: stack comparison tables into cards on phones.
+   Column headings come from data-label (set by setupTableLabels in site.ts). ---------- */
+@media (max-width: 640px) {
+  .article-table-wrap, .pv-table-scroll { overflow: visible; }
+  .article-table, .pv-table.compare-table, .pv-table.pv-table-creds { min-width: 0; width: 100%; border-collapse: separate; border-spacing: 0; }
+  .article-table thead, .pv-table.compare-table thead, .pv-table.pv-table-creds thead { display: none; }
+  .article-table, .article-table tbody, .article-table tr, .article-table th, .article-table td,
+  .pv-table.compare-table tbody, .pv-table.compare-table tr, .pv-table.compare-table th, .pv-table.compare-table td,
+  .pv-table.pv-table-creds tbody, .pv-table.pv-table-creds tr, .pv-table.pv-table-creds th, .pv-table.pv-table-creds td {
+    display: block; width: 100%; white-space: normal; text-align: left;
+  }
+  .article-table tr, .pv-table.compare-table tr, .pv-table.pv-table-creds tr {
+    padding: 14px 16px; margin-bottom: 12px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--paper);
+  }
+  .article-table tr:last-child, .pv-table.compare-table tr:last-child, .pv-table.pv-table-creds tr:last-child { margin-bottom: 0; }
+  .article-table th, .article-table td,
+  .pv-table.compare-table th, .pv-table.compare-table td,
+  .pv-table.pv-table-creds th, .pv-table.pv-table-creds td { padding: 6px 0; border: 0; background: none; }
+  .article-table tbody th, .pv-table.compare-table tbody th, .pv-table.pv-table-creds tbody th {
+    padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line);
+    font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 700; color: var(--ink);
+  }
+  .article-table td[data-label]::before, .pv-table.compare-table td[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 2px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-deep);
+  }
+  .pv-table.compare-table td.is-highlight, .pv-table.compare-table .is-highlight-row td { background: none; }
+  .pv-table.compare-table tr.is-highlight-row { border-color: rgba(238, 90, 24, 0.4); background: rgba(238, 90, 24, 0.04); }
+  .pv-cred-emails code { white-space: normal; word-break: break-all; }
+}
+
+/* ---------- DMS module carousel: card outgrew its fixed-height track on
+   tablets/phones and covered the controls. Let the tallest card set the height. ---------- */
+@media (max-width: 900px) {
+  .mod-track { height: auto; display: grid; perspective: none; }
+  .mod-card { position: relative; grid-area: 1 / 1; top: auto; left: auto; width: 100%; }
+  .mod-card[data-slot="active"] { transform: none; }
+  .mod-card:not([data-slot="active"]) { transform: none; opacity: 0; visibility: hidden; pointer-events: none; }
+  .mod-controls { margin-top: 20px; }
+}
+
+@media (max-width: 640px) {
+  /* Eyebrow pills that wrap: rounded box, dot aligned with the first line. */
+  .section-kicker, .service-cta-eyebrow, .service-hero-eyebrow {
+    border-radius: 14px; align-items: flex-start; text-align: left;
+    font-size: 0.64rem; letter-spacing: 0.1em; line-height: 1.5;
+  }
+  .section-kicker::before { margin-top: 0.4em; flex-shrink: 0; }
+  .service-cta-eyebrow .pulse-dot, .service-hero-eyebrow .pulse-dot { margin-top: 0.35em; flex-shrink: 0; }
+
+  /* Separator dots hung outside wrapped tag strips, at the screen edge. */
+  .pv-hero-strip li + li::before,
+  .pv-balance span + span:not(.pv-balance-label)::before { display: none; }
+  .pv-hero-strip, .pv-balance { flex-wrap: wrap; gap: 8px 16px; }
+
+  /* Tighter vertical rhythm: stacked section paddings left 150px+ gaps. */
+  .section, .approach-section, .stats-section { padding-top: 52px; padding-bottom: 52px; }
+
+  /* CTA buttons: full width, centred, arrow beside the label. */
+  .service-cta-btn, .pv-btn:not(.pv-btn-sm) {
+    width: 100%; justify-content: center; text-align: center;
+    padding: 14px 20px; font-size: 0.93rem;
+  }
+  .service-hero-actions { flex-direction: column; align-items: stretch; }
+  .service-hero-actions .pv-inline-link { align-self: center; }
+
+  /* Dark CTA headings: smaller and balanced, no forced desktop line breaks. */
+  .service-cta-title { font-size: 1.5rem; text-wrap: balance; }
+  .service-cta-title br { display: none; }
+
+  /* Strategy case-study cards were cramped by stacked padding. */
+  .case-card { padding: 22px 18px; }
+  .case-impact { padding: 16px 14px; }
+
+  /* Long URLs broke mid-word. */
+  .pv-demo-url { overflow-wrap: anywhere; font-size: 0.85rem; }
+
+  /* Blog byline: wrap cleanly. */
+  .article-byline { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 }
