@@ -1,9 +1,49 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Lightweight stand-in for GSAP ScrollTrigger: calls onUpdate with the scroll
+ * progress (0–1) of `trigger` between "top 70%" and "bottom 30%" of the
+ * viewport, but only while the trigger is near the screen and at most once
+ * per animation frame.
+ */
+function scrollProgress(trigger: HTMLElement, onUpdate: (progress: number) => void) {
+  let ticking = false;
+  let near = false;
+  const measure = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    const r = trigger.getBoundingClientRect();
+    const start = vh * 0.7;
+    const total = r.height + vh * 0.4;
+    onUpdate(Math.min(1, Math.max(0, (start - r.top) / total)));
+  };
+  const request = () => {
+    if (!near || ticking) return;
+    ticking = true;
+    requestAnimationFrame(measure);
+  };
+  new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    request();
+  }, { rootMargin: '30% 0px' }).observe(trigger);
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request, { passive: true });
+}
+
+// =================== Pause off-screen animations ===================
+// Many sections carry looping CSS animations (orbits, pulses, drifting
+// glows). Running them while they are off screen costs GPU time on every
+// frame for nothing, so each top-level section is paused until it is near
+// the viewport (see .anim-paused in global.css).
+function setupAnimationPausing() {
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>('section, footer'))
+    .filter((el) => !el.parentElement?.closest('section, footer'));
+  if (!blocks.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('anim-paused', !e.isIntersecting));
+  }, { rootMargin: '15% 0px' });
+  blocks.forEach((el) => io.observe(el));
+}
 
 // =================== Loader ===================
 // Loader removed per user request — site is shown immediately.
@@ -60,21 +100,36 @@ function setupNav() {
   };
 
   if (toggle && navLinks && nav) {
-    toggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('is-open');
+    const setMenu = (isOpen: boolean) => {
+      navLinks.classList.toggle('is-open', isOpen);
       nav.classList.toggle('is-open', isOpen);
       body.classList.toggle('menu-open', isOpen);
       toggle.setAttribute('aria-expanded', String(isOpen));
-    });
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      if (isOpen) navLinks.scrollTop = 0;
+    };
+
+    toggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('is-open')));
 
     navLinks.addEventListener('click', (event) => {
       const target = event.target as HTMLElement;
-      if (target.closest('a')) {
-        navLinks.classList.remove('is-open');
-        nav.classList.remove('is-open');
-        body.classList.remove('menu-open');
-        toggle.setAttribute('aria-expanded', 'false');
+      if (target.closest('a')) setMenu(false);
+    });
+
+    // Tap outside the open menu (the dimmed page) or press Escape to close it.
+    document.addEventListener('click', (event) => {
+      if (!navLinks.classList.contains('is-open')) return;
+      if (!(event.target as HTMLElement).closest('.nav')) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
+        setMenu(false);
+        toggle.focus();
       }
+    });
+    // Leaving the phone layout (rotate / resize) must not leave the page locked.
+    window.matchMedia('(min-width: 769px)').addEventListener('change', (mq) => {
+      if (mq.matches) setMenu(false);
     });
   }
 
@@ -106,9 +161,15 @@ function setupNav() {
     }
   });
 
+  let scrollQueued = false;
   window.addEventListener('scroll', () => {
-    updateScroll();
-    setActiveLink();
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      updateScroll();
+      if (sections.length) setActiveLink();
+    });
   }, { passive: true });
 
   updateScroll();
@@ -137,7 +198,7 @@ function setupReveals() {
 
   // Stagger delays within sections (5-card max)
   reveals.forEach((el, index) => {
-    el.style.setProperty('--reveal-delay', `${Math.min(index % 5, 4) * 80}ms`);
+    el.style.setProperty('--reveal-delay', `${Math.min(index % 5, 4) * 50}ms`);
   });
 
   const observer = new IntersectionObserver((entries) => {
@@ -147,7 +208,7 @@ function setupReveals() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px 6% 0px' });
 
   reveals.forEach((el) => observer.observe(el));
 }
@@ -181,9 +242,10 @@ function setupFaq() {
     item.setAttribute('open', '');
     const answer = item.querySelector<HTMLElement>('.faq-answer');
     if (!answer || prefersReducedMotion) return;
-    gsap.fromTo(answer,
-      { height: 0, opacity: 0 },
-      { height: 'auto', opacity: 1, duration: 0.42, ease: 'power2.out' }
+    const h = answer.scrollHeight;
+    answer.animate(
+      [{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }],
+      { duration: 420, easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)' }
     );
   }
 
@@ -193,17 +255,11 @@ function setupFaq() {
       item.removeAttribute('open');
       return;
     }
-    gsap.to(answer, {
-      height: 0,
-      opacity: 0,
-      duration: 0.32,
-      ease: 'power2.in',
-      onComplete: () => {
-        item.removeAttribute('open');
-        answer.style.height = '';
-        answer.style.opacity = '';
-      }
-    });
+    const anim = answer.animate(
+      [{ height: `${answer.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }],
+      { duration: 320, easing: 'cubic-bezier(0.55, 0.055, 0.675, 0.19)' }
+    );
+    anim.onfinish = () => item.removeAttribute('open');
   }
 }
 
@@ -298,7 +354,7 @@ function setupSolutionsCarousel() {
   };
 
   const startAuto = () => {
-    if (prefersReducedMotion || timer || userTookOver) return;
+    if (prefersReducedMotion || timer || userTookOver || document.hidden) return;
     timer = window.setInterval(() => goTo(activeIndex + 1), 5200);
   };
 
@@ -419,8 +475,17 @@ function setupSolutionsCarousel() {
   carousel.addEventListener('focusin', stopAuto);
   carousel.addEventListener('focusout', startAuto);
 
+  // Only rotate while the carousel is on screen and the tab is visible.
+  let onScreen = false;
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    if (onScreen) startAuto(); else stopAuto();
+  }).observe(carousel);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAuto(); else if (onScreen) startAuto();
+  });
+
   render();
-  startAuto();
 }
 
 // =================== Principles pillar scroll-scrub ===================
@@ -444,16 +509,10 @@ function setupPillars() {
     pillars.forEach((p, idx) => p.classList.toggle('is-active', idx === i));
   };
 
-  ScrollTrigger.create({
-    trigger: section,
-    start: 'top 70%',
-    end: 'bottom 30%',
-    onUpdate: (self) => {
-      const p = self.progress;
-      if (p < 0.33) setActive(0);
-      else if (p < 0.66) setActive(1);
-      else setActive(2);
-    }
+  scrollProgress(section, (p) => {
+    if (p < 0.33) setActive(0);
+    else if (p < 0.66) setActive(1);
+    else setActive(2);
   });
 
   setActive(0);
@@ -466,181 +525,12 @@ function setupTimelineSpine() {
   const timeline = document.querySelector<HTMLElement>('.timeline');
   if (!spine || !dot || !timeline || prefersReducedMotion) return;
 
-  ScrollTrigger.create({
-    trigger: timeline,
-    start: 'top 70%',
-    end: 'bottom 30%',
-    onUpdate: (self) => {
-      const spineH = spine.offsetHeight;
-      const dotH = 16;
-      const y = Math.max(0, Math.min(spineH - dotH, self.progress * (spineH - dotH)));
-      dot.style.transform = `translateY(${y}px)`;
-    }
+  scrollProgress(timeline, (progress) => {
+    const spineH = spine.offsetHeight;
+    const dotH = 16;
+    const y = Math.max(0, Math.min(spineH - dotH, progress * (spineH - dotH)));
+    dot.style.transform = `translateY(${y}px)`;
   });
-}
-
-// =================== Custom Cursor ===================
-function setupCursor() {
-  // Skip on coarse pointers (touch) or reduced motion
-  if (!window.matchMedia('(pointer: fine)').matches) return;
-  if (prefersReducedMotion) return;
-
-  const body = document.body;
-
-  // Build cursor DOM
-  const dot = document.createElement('div');
-  dot.className = 'cursor-dot';
-  dot.setAttribute('aria-hidden', 'true');
-
-  const ring = document.createElement('div');
-  ring.className = 'cursor-ring';
-  ring.setAttribute('aria-hidden', 'true');
-
-  const label = document.createElement('span');
-  label.className = 'cursor-ring-label';
-  label.textContent = '';
-  ring.appendChild(label);
-
-  body.appendChild(dot);
-  body.appendChild(ring);
-  body.classList.add('has-custom-cursor');
-
-  // Selectors that trigger hover states
-  const LINK_SELECTOR = [
-    'a',
-    'button',
-    '[role="button"]',
-    'summary',
-    '.button',
-    '.solution-card',
-    '.journey-node',
-    '.timeline-card',
-    '.faq-item',
-    '.chip',
-    '.wwh-card',
-    '.pillar',
-    '.footer-social a',
-    '[data-cursor]'
-  ].join(', ');
-
-  const TEXT_SELECTOR = 'input, textarea, [contenteditable="true"]';
-
-  // State
-  let mouseX = -100;
-  let mouseY = -100;
-  let ringX = -100;
-  let ringY = -100;
-  let ticking = false;
-  let visible = false;
-
-  const setVisible = (v: boolean) => {
-    if (v === visible) return;
-    visible = v;
-    body.classList.toggle('cursor-active', v);
-  };
-
-  // Move handler — fast updates the dot, lerp loop handles the ring
-  window.addEventListener(
-    'mousemove',
-    (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!visible) setVisible(true);
-      dot.style.setProperty('--cx', `${mouseX}px`);
-      dot.style.setProperty('--cy', `${mouseY}px`);
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(loop);
-      }
-    },
-    { passive: true }
-  );
-
-  // Hide when leaving / re-entering window
-  document.addEventListener('mouseenter', () => setVisible(true));
-  document.addEventListener('mouseleave', () => setVisible(false));
-
-  // Press state
-  window.addEventListener('mousedown', () => body.classList.add('cursor-pressed'));
-  window.addEventListener('mouseup', () => body.classList.remove('cursor-pressed'));
-
-  // Hover detection — single delegated listener (mouseover bubbles)
-  let currentTarget: HTMLElement | null = null;
-  document.addEventListener('mouseover', (e) => {
-    const target = e.target as HTMLElement;
-    if (!target || !target.closest) return;
-
-    const textEl = target.closest(TEXT_SELECTOR) as HTMLElement | null;
-    const linkEl = target.closest(LINK_SELECTOR) as HTMLElement | null;
-
-    // Reset
-    body.classList.remove('cursor-link', 'cursor-cta', 'cursor-text', 'cursor-label');
-    currentTarget = null;
-
-    if (textEl) {
-      body.classList.add('cursor-text');
-      currentTarget = textEl;
-      return;
-    }
-
-    if (!linkEl) return;
-    currentTarget = linkEl;
-
-    // Check for explicit data-cursor label
-    const customLabel = linkEl.getAttribute('data-cursor');
-    if (customLabel) {
-      label.textContent = customLabel;
-      body.classList.add('cursor-label');
-      return;
-    }
-
-    // CTA-style buttons get the arrow ring
-    const isCta =
-      linkEl.matches('.button, .button-primary, .nav-cta, .hero-link, .solution-cta') ||
-      linkEl.classList.contains('button-primary');
-
-    if (isCta) {
-      label.textContent = '→';
-      body.classList.add('cursor-cta');
-      return;
-    }
-
-    body.classList.add('cursor-link');
-  });
-
-  document.addEventListener('mouseout', (e) => {
-    const target = e.target as HTMLElement;
-    if (!target || !target.closest) return;
-    if (currentTarget && !e.relatedTarget) {
-      // Mouse left the window — handled by mouseleave
-      return;
-    }
-    const stillHovering = (e.relatedTarget as HTMLElement | null)?.closest?.(
-      `${LINK_SELECTOR}, ${TEXT_SELECTOR}`
-    );
-    if (!stillHovering) {
-      body.classList.remove('cursor-link', 'cursor-cta', 'cursor-text', 'cursor-label');
-      currentTarget = null;
-    }
-  });
-
-  // Lerp loop for the ring (smooth follow)
-  function loop() {
-    const lerp = 0.18;
-    ringX += (mouseX - ringX) * lerp;
-    ringY += (mouseY - ringY) * lerp;
-    ring.style.setProperty('--rx', `${ringX}px`);
-    ring.style.setProperty('--ry', `${ringY}px`);
-
-    // Continue animating while there's meaningful distance to close
-    const dx = mouseX - ringX;
-    const dy = mouseY - ringY;
-    if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
-      requestAnimationFrame(loop);
-    } else {
-      ticking = false;
-    }
-  }
 }
 
 // =================== Lab accordion (expanding image panels) ===================
@@ -1140,9 +1030,9 @@ function init() {
   setupBriefDialog();
   setupModCarousel();
   setupRbac();
-  setupCursor();
   setupHashLanding();
   setupTableLabels();
+  setupAnimationPausing();
 }
 
 if (document.readyState === 'loading') {

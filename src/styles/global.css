@@ -5071,205 +5071,6 @@ a.footer-meta-val:hover { color: var(--teal-deep); }
 }
 
 /* =========================================================
-   Custom Cursor — Soft Aurora
-   Only active on fine-pointer (desktop) devices with motion enabled.
-   Two layers: precise ink dot + larger ring that lags via lerp.
-   ========================================================= */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button,
-  body.has-custom-cursor [role="button"],
-  body.has-custom-cursor summary,
-  body.has-custom-cursor label,
-  body.has-custom-cursor input,
-  body.has-custom-cursor textarea,
-  body.has-custom-cursor select {
-    cursor: none;
-  }
-
-  .cursor-dot,
-  .cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0;
-    will-change: transform;
-    transition: opacity 220ms ease;
-  }
-
-  body.cursor-active .cursor-dot,
-  body.cursor-active .cursor-ring {
-    opacity: 1;
-  }
-
-  /* The ink dot — precise position, no lag */
-  .cursor-dot {
-    width: 6px;
-    height: 6px;
-    margin-left: -3px;
-    margin-top: -3px;
-    border-radius: 50%;
-    background: var(--ink);
-    box-shadow: 0 0 12px rgba(11, 31, 42, 0.35);
-    transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0);
-    transition:
-      width  280ms cubic-bezier(0.2, 0.82, 0.22, 1),
-      height 280ms cubic-bezier(0.2, 0.82, 0.22, 1),
-      margin 280ms cubic-bezier(0.2, 0.82, 0.22, 1),
-      background 280ms ease,
-      opacity 200ms ease;
-  }
-
-  /* The ring — smooth-follow with lerp */
-  .cursor-ring {
-    width: 38px;
-    height: 38px;
-    margin-left: -19px;
-    margin-top: -19px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(11, 31, 42, 0.55);
-    background: rgba(248, 246, 241, 0.04);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
-    display: grid;
-    place-items: center;
-    color: var(--ivory);
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 0;
-    letter-spacing: 0.04em;
-    transform: translate3d(var(--rx, -100px), var(--ry, -100px), 0) scale(var(--rs, 1));
-    transition:
-      width  360ms cubic-bezier(0.2, 0.82, 0.22, 1),
-      height 360ms cubic-bezier(0.2, 0.82, 0.22, 1),
-      margin 360ms cubic-bezier(0.2, 0.82, 0.22, 1),
-      background 320ms ease,
-      border-color 320ms ease,
-      color 240ms ease,
-      font-size 240ms ease,
-      opacity 220ms ease;
-  }
-
-  .cursor-ring-label {
-    display: inline-block;
-    line-height: 1;
-    white-space: nowrap;
-    text-transform: uppercase;
-    transform: scale(0);
-    opacity: 0;
-    transition:
-      transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
-      opacity   240ms ease;
-  }
-
-  /* ---------- States ---------- */
-
-  /* Link / clickable: ring grows, fills with translucent orange, dot fades */
-  body.cursor-link .cursor-dot {
-    opacity: 0;
-    transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(0.4);
-  }
-  body.cursor-link .cursor-ring {
-    width: 56px;
-    height: 56px;
-    margin-left: -28px;
-    margin-top: -28px;
-    background: rgba(238, 90, 24, 0.18);
-    border-color: rgba(238, 90, 24, 0.55);
-    box-shadow: 0 0 28px rgba(238, 90, 24, 0.25);
-  }
-
-  /* CTA / button: solid ink fill, shows arrow */
-  body.cursor-cta .cursor-dot {
-    opacity: 0;
-    transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(0.4);
-  }
-  body.cursor-cta .cursor-ring {
-    width: 72px;
-    height: 72px;
-    margin-left: -36px;
-    margin-top: -36px;
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--ivory);
-    font-size: 14px;
-    box-shadow: 0 12px 32px rgba(11, 31, 42, 0.22);
-  }
-  body.cursor-cta .cursor-ring .cursor-ring-label {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  /* Labeled hover (data-cursor="View" etc.): big pill with text */
-  body.cursor-label .cursor-dot {
-    opacity: 0;
-    transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0) scale(0.4);
-  }
-  body.cursor-label .cursor-ring {
-    width: 96px;
-    height: 96px;
-    margin-left: -48px;
-    margin-top: -48px;
-    background:
-      radial-gradient(circle at 50% 50%,
-        rgba(255, 138, 61, 0.95) 0%,
-        rgba(238, 90, 24, 0.95) 60%,
-        rgba(213, 78, 19, 0.95) 100%);
-    border-color: transparent;
-    color: #FFFFFF;
-    font-size: 12px;
-    box-shadow:
-      0 12px 36px rgba(238, 90, 24, 0.45),
-      0 0 40px rgba(255, 176, 102, 0.4);
-  }
-  body.cursor-label .cursor-ring .cursor-ring-label {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  /* Text input: vertical caret bar */
-  body.cursor-text .cursor-dot {
-    width: 2px;
-    height: 22px;
-    margin-left: -1px;
-    margin-top: -11px;
-    border-radius: 1px;
-    background: var(--orange-deep);
-    box-shadow: 0 0 10px rgba(238, 90, 24, 0.5);
-    animation: cursorCaretBlink 1.1s ease infinite;
-  }
-  body.cursor-text .cursor-ring {
-    opacity: 0;
-    transform: translate3d(var(--rx, -100px), var(--ry, -100px), 0) scale(0.4);
-  }
-  @keyframes cursorCaretBlink {
-    0%, 100% { opacity: 1; }
-    50%      { opacity: 0.35; }
-  }
-
-  /* Pressed: ring squeezes briefly */
-  body.cursor-pressed .cursor-ring {
-    --rs: 0.78;
-  }
-  body.cursor-pressed.cursor-link .cursor-ring,
-  body.cursor-pressed.cursor-cta  .cursor-ring,
-  body.cursor-pressed.cursor-label .cursor-ring {
-    --rs: 0.92;
-  }
-}
-
-/* Touch / coarse pointer: no custom cursor */
-@media (pointer: coarse) {
-  .cursor-dot,
-  .cursor-ring {
-    display: none !important;
-  }
-}
-
-/* =========================================================
    MOBILE RESPONSIVENESS — comprehensive pass
    Layered overrides for tablets (≤768) and phones (≤520, ≤380).
    Goal: every section reads naturally on small screens, no
@@ -11582,15 +11383,6 @@ button.footer-newsletter-cta {
 .ppv-dialog-close:hover { border-color: var(--orange-primary); color: var(--orange-primary); }
 .brief-dialog .lead-field input { border-radius: 14px; }
 body.dialog-open { overflow: hidden; }
-/* A modal dialog sits in the browser's top layer, above the custom cursor
-   elements, so restore the native cursor inside it and hide the custom one. */
-body.dialog-open .cursor-dot,
-body.dialog-open .cursor-ring { display: none; }
-body.has-custom-cursor .ppv-dialog,
-body.has-custom-cursor .ppv-dialog * { cursor: auto; }
-body.has-custom-cursor .ppv-dialog :is(button, a, label, [type="checkbox"]) { cursor: pointer; }
-body.has-custom-cursor .ppv-dialog :is(input:not([type="checkbox"]), textarea) { cursor: text; }
-
 /* ---------- DMS: modules carousel ---------- */
 .mod-carousel { position: relative; outline: none; }
 .mod-track {
@@ -12274,3 +12066,173 @@ a.client-link:hover { transform: translateY(-4px); border-color: rgba(238, 90, 2
   /* Blog byline: wrap cleanly. */
   .article-byline { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 }
+
+/* =====================================================================
+   PERFORMANCE PASS
+   The site stuttered on scroll, mostly from frosted-glass panels
+   (backdrop-filter) re-blurring animated backgrounds on every frame.
+   ===================================================================== */
+/* Looping animations sleep while their section is off screen (site.ts). */
+.anim-paused,
+.anim-paused * { animation-play-state: paused !important; }
+
+/* Frosted glass only on the desktop nav bar; solid surfaces elsewhere. */
+*, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+@media (min-width: 769px) {
+  .nav.is-scrolled {
+    -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+    backdrop-filter: blur(14px) saturate(140%) !important;
+  }
+}
+
+/* The fixed page glow stays put instead of drifting behind everything. */
+.page-aurora .blob { animation: none !important; }
+
+/* FAQ answers animate their height (Web Animations API in site.ts). */
+.faq-answer { overflow: hidden; }
+
+/* Phones: keep only the signature orbit spinning in the hero. */
+@media (max-width: 768px) {
+  .hero-model-wrap,
+  .hero-orb-aura,
+  .hero-orb-ring,
+  .hero-orb-particles,
+  .hero-orb-shine,
+  .hero-mesh { animation: none !important; }
+  .hero-orb-shine { mix-blend-mode: normal; }
+}
+
+/* =====================================================================
+   MOBILE NAV (≤768px) — full-width sheet under the bar, collapsible
+   Services group, dimmed page behind, scrolls if taller than the screen.
+   ===================================================================== */
+@media (max-width: 768px) {
+  .nav { transition: background 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+  .nav.is-scrolled,
+  .nav.is-open {
+    background: #fbfaf7;
+    border-bottom-color: var(--line);
+    box-shadow: 0 6px 20px rgba(14, 14, 14, 0.06);
+  }
+  .nav-inner { width: calc(100% - 32px); gap: 12px; }
+  .wordmark { gap: 10px; min-width: 0; }
+  .wordmark img { height: 42px; }
+  .wordmark-name { font-size: 1.12rem; }
+
+  .mobile-toggle { background: #fff; flex-shrink: 0; }
+  .mobile-toggle:hover { transform: none; }
+  .nav.is-open .mobile-toggle { border-color: var(--orange-primary); color: var(--orange-primary); }
+
+  .nav-links {
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    gap: 0;
+    padding: 6px 20px 20px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 22px 22px;
+    background: #fbfaf7;
+    box-shadow: 0 24px 48px rgba(14, 14, 14, 0.16);
+    max-height: calc(100vh - var(--nav-h));
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .nav-links > a:not(.nav-cta),
+  .nav-links .nav-dropdown-trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 4px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent !important;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .nav-links > a.is-active:not(.nav-cta) { color: var(--orange-deep); }
+  .nav-links > a.is-active:not(.nav-cta)::before {
+    content: "";
+    width: 6px; height: 6px; margin-right: 10px; border-radius: 50%;
+    background: var(--orange-primary);
+  }
+  .nav-dropdown { border-bottom: 1px solid var(--line); }
+  .nav-links .nav-dropdown-trigger { justify-content: space-between; border-bottom: 0; }
+  .nav-dropdown-trigger svg { width: 16px; height: 16px; }
+  .nav-dropdown:hover .nav-dropdown-trigger svg { transform: none; opacity: 0.7; }
+  .nav-dropdown.is-open .nav-dropdown-trigger svg { transform: rotate(180deg); opacity: 1; color: var(--orange-primary); }
+
+  /* Collapsed until tapped; never uses the desktop centring transform. */
+  .nav-dropdown-menu,
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown:focus-within .nav-dropdown-menu {
+    display: none;
+    position: static;
+    transform: none !important;
+    min-width: 0;
+    width: 100%;
+    margin: 0 0 12px;
+    padding: 4px 0 4px 14px;
+    border: 0;
+    border-left: 2px solid rgba(238, 90, 24, 0.35);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: none;
+  }
+  .nav-dropdown.is-open .nav-dropdown-menu { display: flex; }
+  .nav-dropdown-menu a { padding: 11px 10px; border-radius: 10px; }
+  .nav-dropdown-menu a:hover { transform: none; }
+  .nav-dd-title { font-size: 0.95rem; font-weight: 500; font-family: 'Inter', sans-serif; color: var(--slate); }
+
+  .nav-links .nav-cta {
+    margin: 18px 0 0;
+    min-height: 52px;
+    justify-content: center;
+    border-radius: 14px !important;
+    font-size: 1rem;
+  }
+
+  /* Dim the page while the menu is open; tapping it closes the menu. */
+  body.menu-open::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(14, 14, 14, 0.42);
+    animation: navScrimIn 220ms ease;
+  }
+}
+@keyframes navScrimIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 360px) {
+  .wordmark-name { font-size: 1rem; }
+  .wordmark img { height: 38px; }
+}
+
+/* Phones/tablets: the "How we can help" banner image no longer fills a
+   whole screen before the heading. */
+@media (max-width: 900px) {
+  .clarity-help-image img {
+    height: clamp(200px, 56vw, 320px);
+    min-height: 0;
+    object-position: 50% 64%;
+  }
+}
+
+/* Snappier scroll reveals: shorter, smaller move, so content is never
+   still fading in when the visitor gets to it. */
+.reveal {
+  transform: translateY(16px);
+  transition: opacity 520ms cubic-bezier(0.2, 0.82, 0.22, 1), transform 520ms cubic-bezier(0.2, 0.82, 0.22, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible { transform: none; }
