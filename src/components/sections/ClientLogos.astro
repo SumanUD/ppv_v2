@@ -19,24 +19,30 @@ const {
       <h2 class="section-title">{title}</h2>
       {lead && <p class="section-lead">{lead}</p>}
     </div>
-    <ul class="clients-grid">
-      {clients.map((c) => {
-        const inner = (
-          <>
-            {c.logo
-              ? <img src={c.logo} alt={`${c.name} logo`} loading="lazy" decoding="async" />
-              : <span class="client-wordmark">{c.name}</span>}
-            {c.logo && c.showName && <span class="client-name-inline">{c.name}</span>}
-          </>
-        );
-        return (
-          <li class="client-card reveal">
-            {c.url
-              ? <a class="client-link" href={c.url} target="_blank" rel="noopener" aria-label={`${c.name} (opens in a new tab)`}>{inner}</a>
-              : <span class="client-link">{inner}</span>}
-          </li>
-        );
-      })}
-    </ul>
+    <div class="clients-marquee reveal" role="region" aria-label="Client logos">
+      <div class="clients-track">
+        {[false, true].map((dup) => (
+          <ul class="clients-row" aria-hidden={dup ? 'true' : undefined}>
+            {clients.map((c) => {
+              const inner = (
+                <>
+                  {c.logo
+                    ? <img src={c.logo} alt={dup ? '' : `${c.name} logo`} loading="lazy" decoding="async" />
+                    : <span class="client-wordmark">{c.name}</span>}
+                  {c.logo && c.showName && <span class="client-name-inline">{c.name}</span>}
+                </>
+              );
+              return (
+                <li class="client-card">
+                  {c.url
+                    ? <a class="client-link" href={c.url} target="_blank" rel="noopener" tabindex={dup ? -1 : undefined} aria-label={dup ? undefined : `${c.name} (opens in a new tab)`}>{inner}</a>
+                    : <span class="client-link">{inner}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </div>
+    </div>
   </div>
 </section>

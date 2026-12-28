@@ -12121,11 +12121,18 @@ h3.faq-q { margin: 0; }
 /* ---------- Client logos ---------- */
 .clients-head { text-align: center; max-width: 760px; margin: 0 auto clamp(32px, 4vw, 52px); }
 .clients-head .section-kicker { margin-left: auto; margin-right: auto; }
-.clients-grid {
-  list-style: none; margin: 0 auto; padding: 0; max-width: 1180px;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 1.6vw, 20px);
+.clients-marquee {
+  --client-gap: clamp(14px, 1.6vw, 20px);
+  position: relative; overflow: hidden; padding: 10px 0 36px; margin-bottom: -22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.client-card { flex: 0 1 calc((100% - 3 * clamp(14px, 1.6vw, 20px)) / 4); min-width: 200px; }
+.clients-track { display: flex; width: max-content; animation: clients-scroll 32s linear infinite; }
+.clients-marquee:hover .clients-track,
+.clients-marquee:focus-within .clients-track { animation-play-state: paused; }
+.clients-row { list-style: none; margin: 0; padding: 0 var(--client-gap) 0 0; display: flex; gap: var(--client-gap); flex-shrink: 0; }
+@keyframes clients-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.client-card { flex: 0 0 260px; }
 .client-link { min-width: 0; overflow: hidden; }
 .client-link {
   display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -12138,8 +12145,13 @@ a.client-link:hover { transform: translateY(-4px); border-color: rgba(238, 90, 2
 .client-link img { min-width: 0; flex-shrink: 1; max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
 .client-name-inline { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: #1d3c45; }
 .client-wordmark { font-family: 'Space Grotesk', sans-serif; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.12em; color: var(--ink); }
-@media (max-width: 900px) { .client-card { flex-basis: calc((100% - 2 * 14px) / 3); min-width: 0; } }
-@media (max-width: 600px) { .client-card { flex-basis: calc((100% - 14px) / 2); } .client-link { height: 96px; padding: 16px 18px; } .client-link img { max-height: 42px; } .client-name-inline { font-size: 1.05rem; } .client-wordmark { font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .clients-track { animation: none; }
+  .clients-marquee { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .clients-row[aria-hidden="true"] { display: none; }
+  .client-card { scroll-snap-align: start; }
+}
+@media (max-width: 600px) { .clients-track { animation-duration: 24s; } .client-card { flex-basis: 160px; } .client-link { height: 96px; padding: 16px 18px; } .client-link img { max-height: 42px; } .client-name-inline { font-size: 1.05rem; } .client-wordmark { font-size: 1.3rem; } }
 
 /* =========================================================
    Mobile polish pass (Dec 2026) — fixes found in a 375px audit
